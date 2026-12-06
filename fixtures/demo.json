@@ -1,0 +1,137 @@
+{
+  "id": "demo",
+  "durationSec": 900,
+  "digestSlotsSec": [
+    210,
+    510,
+    750
+  ],
+  "events": [
+    {
+      "id": "d01",
+      "atSec": 0,
+      "source": "診所",
+      "threadId": "clinic",
+      "text": "今天17:00前請確認明早9:30門診。",
+      "expiresAtSec": 900,
+      "watched": true,
+      "replyable": true
+    },
+    {
+      "id": "d02",
+      "atSec": 0,
+      "source": "工作群組",
+      "threadId": "work",
+      "text": "週三聚餐改到19:00。",
+      "expiresAtSec": 900,
+      "privateMessage": false
+    },
+    {
+      "id": "d03",
+      "atSec": 0,
+      "source": "銀行",
+      "threadId": "bank",
+      "text": "信用卡活動通知。",
+      "expiresAtSec": 900,
+      "kind": "AD",
+      "channel": "SMS"
+    },
+    {
+      "id": "d04",
+      "atSec": 0,
+      "source": "專案群組",
+      "threadId": "project",
+      "text": "新方案資料放在共用資料夾。下次會議改到週四。",
+      "expiresAtSec": 900,
+      "privateMessage": false
+    },
+    {
+      "id": "d05",
+      "atSec": 0,
+      "source": "朋友",
+      "threadId": "friends",
+      "text": "",
+      "expiresAtSec": 900,
+      "attachments": [
+        {
+          "type": "圖片",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "atSec": 0,
+      "source": "場地警報",
+      "threadId": "venue",
+      "text": "入口將於18:00關閉。請改走北側入口。場內人員請按現場指示離開，入口布告將維持到今晚閉館。請將公告全文轉知已登記的同行者。識別文字 END 出現在公告中間，後面的提醒仍需顯示。",
+      "expiresAtSec": 900,
+      "kind": "ALERT",
+      "channel": "ALERT",
+      "alertId": "venue-east",
+      "revision": 1
+    },
+    {
+      "id": "d07",
+      "atSec": 0,
+      "source": "朋友",
+      "threadId": "friends",
+      "text": "本週貼圖分享。",
+      "expiresAtSec": 900
+    },
+    {
+      "id": "d08",
+      "atSec": 0,
+      "source": "系統",
+      "threadId": "otp",
+      "text": "（合成資料）驗證碼 000000",
+      "expiresAtSec": 900,
+      "kind": "OTP",
+      "channel": "SMS"
+    },
+    {
+      "id": "d09",
+      "atSec": 0,
+      "source": "接駁組",
+      "threadId": "bus",
+      "text": "接駁集合地點剛換到西門。",
+      "expiresAtSec": 900
+    }
+  ],
+  "gold": [
+    {
+      "factId": "x1",
+      "eventId": "d01",
+      "fact": "明早9:30門診",
+      "deadlineSec": 160
+    },
+    {
+      "factId": "x2",
+      "eventId": "d06",
+      "fact": "請改走北側入口",
+      "deadlineSec": 180
+    },
+    {
+      "factId": "x3",
+      "eventId": "d04",
+      "fact": "下次會議改到週四",
+      "deadlineSec": 610
+    },
+    {
+      "factId": "x4",
+      "eventId": "d09",
+      "fact": "西門",
+      "deadlineSec": 200
+    }
+  ],
+  "replies": [
+    {
+      "eventId": "d01",
+      "atSec": 195,
+      "body": "C 確認出席",
+      "expectedThread": "clinic",
+      "expectedText": "收到，確認出席。",
+      "deadlineSec": 440
+    }
+  ]
+}

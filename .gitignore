@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+*.iml
+.DS_Store
+.env
+.env.*
+*.keystore
+*.jks
+/代辦事項.md
+/FinalProject_SMS_Communication_App_2026Fall.pdf
+__pycache__/

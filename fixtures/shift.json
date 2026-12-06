@@ -1,0 +1,69 @@
+{
+  "id": "shift",
+  "durationSec": 900,
+  "digestSlotsSec": [
+    210,
+    510,
+    750
+  ],
+  "events": [
+    {
+      "id": "s01",
+      "atSec": 0,
+      "source": "值班組",
+      "threadId": "shift",
+      "text": "今晚交接改在南門，請回覆。",
+      "expiresAtSec": 900,
+      "watched": true,
+      "replyable": true
+    },
+    {
+      "id": "s02",
+      "atSec": 15,
+      "source": "同事",
+      "threadId": "files",
+      "text": "廠商文件放在收發室。",
+      "expiresAtSec": 900,
+      "channel": "EMAIL"
+    },
+    {
+      "id": "s03",
+      "atSec": 20,
+      "source": "辦公室",
+      "threadId": "office",
+      "text": "例行通知，可下週再看。",
+      "expiresAtSec": 900
+    },
+    {
+      "id": "s04",
+      "atSec": 26,
+      "source": "商店",
+      "threadId": "store",
+      "text": "新品促銷。",
+      "expiresAtSec": 900,
+      "kind": "AD"
+    },
+    {
+      "id": "s05",
+      "atSec": 40,
+      "source": "警衛",
+      "threadId": "guard",
+      "text": "需立即帶上備用通行證。",
+      "expiresAtSec": 900
+    }
+  ],
+  "gold": [
+    {
+      "factId": "z1",
+      "eventId": "s01",
+      "fact": "交接改在南門",
+      "deadlineSec": 100
+    },
+    {
+      "factId": "z2",
+      "eventId": "s05",
+      "fact": "備用通行證",
+      "deadlineSec": 160
+    }
+  ]
+}

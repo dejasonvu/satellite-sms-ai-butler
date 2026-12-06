@@ -1,0 +1,87 @@
+{
+  "id": "recovery",
+  "durationSec": 900,
+  "digestSlotsSec": [
+    210,
+    510,
+    750
+  ],
+  "events": [
+    {
+      "id": "b01",
+      "atSec": 4,
+      "source": "場地",
+      "threadId": "venue",
+      "text": "入口暫停開放。",
+      "expiresAtSec": 900,
+      "kind": "ALERT",
+      "channel": "ALERT",
+      "alertId": "venue-gate",
+      "revision": 1
+    },
+    {
+      "id": "b02",
+      "atSec": 5,
+      "source": "管理室",
+      "threadId": "building",
+      "text": "立刻處理門禁故障。",
+      "expiresAtSec": 900
+    },
+    {
+      "id": "b03",
+      "atSec": 6,
+      "source": "場地",
+      "threadId": "venue",
+      "text": "入口改走西門。",
+      "expiresAtSec": 900,
+      "kind": "ALERT",
+      "channel": "ALERT",
+      "alertId": "venue-gate",
+      "revision": 2
+    },
+    {
+      "id": "b04",
+      "atSec": 7,
+      "source": "工作群組",
+      "threadId": "work",
+      "text": "明天早餐改到08:00。",
+      "expiresAtSec": 900,
+      "privateMessage": false
+    },
+    {
+      "id": "b05",
+      "atSec": 8,
+      "source": "同事",
+      "threadId": "colleague",
+      "text": "需立即回覆今晚交接時間。",
+      "expiresAtSec": 900,
+      "replyable": true
+    }
+  ],
+  "gold": [
+    {
+      "factId": "y1",
+      "eventId": "b03",
+      "fact": "改走西門",
+      "deadlineSec": 170
+    },
+    {
+      "factId": "y2",
+      "eventId": "b02",
+      "fact": "門禁故障",
+      "deadlineSec": 170
+    },
+    {
+      "factId": "y3",
+      "eventId": "b05",
+      "fact": "今晚交接時間",
+      "deadlineSec": 180
+    }
+  ],
+  "blackouts": [
+    [
+      0,
+      45
+    ]
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "modelId": "synthetic-demo-mock",
+  "scenarioId": "demo",
+  "promptVersion": "v1",
+  "decisions": {
+    "d02": {
+      "elapsedMs": 180,
+      "output": {
+        "class": "DIGEST",
+        "reason": "INFO",
+        "confidence": 0.95,
+        "sentence": 0
+      }
+    },
+    "d04": {
+      "elapsedMs": 180,
+      "output": {
+        "class": "DIGEST",
+        "reason": "INFO",
+        "confidence": 0.95,
+        "sentence": 1
+      }
+    },
+    "d05": {
+      "elapsedMs": 180,
+      "output": {
+        "class": "DROP",
+        "reason": "MEDIA",
+        "confidence": 0.95,
+        "sentence": 0
+      }
+    },
+    "d07": {
+      "elapsedMs": 180,
+      "output": {
+        "class": "DROP",
+        "reason": "CHAT",
+        "confidence": 0.95,
+        "sentence": 0
+      }
+    },
+    "d09": {
+      "elapsedMs": 180,
+      "output": {
+        "class": "URGENT",
+        "reason": "ACTION",
+        "confidence": 0.95,
+        "sentence": 0
+      }
+    }
+  }
+}
