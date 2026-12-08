@@ -32,7 +32,40 @@ adb -s emulator-5554 install -r app/build/outputs/apk/client/debug/app-client-de
 python3 tools/avd_sms_relay.py
 ```
 
-看到 `Local SMS relay ready` 後再載入展示資料。轉接程式只轉送啟動後提交的封包，按 Ctrl+C 結束。
+看到 `Local SMS relay ready` 後再載入展示資料，按 Ctrl+C 結束。轉接程式像簡訊中心一樣存了再轉送：
+
+- 模擬器 console 回 OK 才算送達；失敗就留在佇列，以 1、2、4……30 秒的間隔重試，同一支手機的後續封包會等前一則送達。
+- 讀不到某支手機（檔案寫到一半、ADB 逾時、配對不符）只暫停那個方向，另一個方向照常運作。
+- 送達紀錄存在 `build/avd_sms_relay_state.json`，重開轉接程式不會漏送停機期間提交的封包，也不會重送。第一次啟動會略過啟動前已提交的封包；要重新開始可加 `--fresh`。
+- 測試：`python3 -m unittest discover -s tools -p 'test_*.py'`。
+
+在這台 Mac 的模擬器（37.3.10、Android 37 映像）上，兩台模擬器直接互傳的簡訊雙向都送不到（送出端回報成功、接收端收件匣是空的），所以展示一律使用本機簡訊中心。
+
+## AI 轉接程式與錄製（Gemini）
+
+金鑰只放在 repo 根目錄的 `.env`（已被 `.gitignore` 排除，不進 APK、Git 或繳交的 zip）。在自己的終端機執行，金鑰不會出現在畫面或指令紀錄：
+
+```sh
+read -s "k?貼上 Gemini 金鑰後按 Enter: " && printf 'LLM_API_KEY=%s\n' "$k" > .env && chmod 600 .env && unset k
+```
+
+預設模型 `gemini-3.5-flash-lite`、thinking level `minimal`；可在 `.env` 用 `LLM_MODEL`、`LLM_THINKING` 覆寫。免費方案送出的內容可能被 Google 用來改進產品，所以只送合成訊息。
+
+```sh
+python3 tools/model_proxy.py --check   # 只送一則固定的合成訊息，確認金鑰與格式
+python3 tools/model_proxy.py           # 啟動轉接程式（127.0.0.1:8787；模擬器內是 10.0.2.2:8787）
+```
+
+轉接程式開著時，在另一個終端機錄製一個情境（每則事件只呼叫一次；預設每 4.5 秒一則，避開免費方案的每分鐘上限）：
+
+```sh
+./gradlew -q -PcoreOnly :core:recordReplay --args='fixtures/demo.json fixtures/replay/demo-gemini.json'
+./gradlew -q -PcoreOnly :core:run --args='fixtures/demo.json build/exp-demo fixtures/replay/demo-gemini.json'
+```
+
+錄製只送硬規則沒處理、規則判為摘要的事件；警報、廣告、驗證碼不會送出。輸出檔已存在時會拒絕覆寫；改了 prompt 或模型就刪掉重錄。`LLM_PROVIDER=mock` 會回固定答案、不連網，用來測流程。
+
+測試（不需金鑰、不連網）：`python3 -m unittest discover -s tools -p 'test_*.py'`、`./gradlew -q -PcoreOnly :core:test`。
 
 ## 展示與驗收
 
