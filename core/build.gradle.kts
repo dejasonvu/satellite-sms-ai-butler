@@ -25,3 +25,12 @@ application {
 tasks.named<JavaExec>("run") {
     workingDir = rootProject.projectDir
 }
+
+// Record live model decisions through tools/model_proxy.py into a replay file (SPEC §3).
+tasks.register<JavaExec>("recordReplay") {
+    group = "application"
+    description = "Record model decisions for a scenario: --args='SCENARIO.json OUTPUT_REPLAY.json [PROXY_URL] [PACE_MS]'"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("pcs.sms.ModelProxyKt")
+    workingDir = rootProject.projectDir
+}
