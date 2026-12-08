@@ -55,11 +55,14 @@ class SmsApplication : Application() {
 
 class DeviceStore(private val context: Context) {
     private val file = AtomicFile(context.filesDir.resolve("device.json"))
-    private val demoReplay: ReplayFile? = runCatching {
-        context.assets.open("replay/demo-mock.json").bufferedReader().use {
-            ProjectJson.decodeFromString<ReplayFile>(it.readText())
+    // Built-in replays from fixtures/replay, matched by scenarioId. Recorded Gemini files win over the mock.
+    private val builtInReplays: List<ReplayFile> = (context.assets.list("replay") ?: emptyArray())
+        .sortedBy { if ("gemini" in it) 0 else 1 }
+        .mapNotNull { name ->
+            runCatching {
+                context.assets.open("replay/$name").bufferedReader().use { ProjectJson.decodeFromString<ReplayFile>(it.readText()) }
+            }.getOrNull()
         }
-    }.getOrNull()
     var message by androidx.compose.runtime.mutableStateOf("")
         private set
     var lastOrigin by androidx.compose.runtime.mutableStateOf("")
@@ -78,7 +81,7 @@ class DeviceStore(private val context: Context) {
 
     private val sms = checkNotNull(context.getSystemService(SmsManager::class.java))
     private val segmenter = SmsSegmenter { sms.divideMessage(it).size }
-    val permissions = arrayOf(Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS)
+    val permissions = arrayOf(Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_PHONE_STATE)
     fun hasPermissions() = permissions.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
     private fun codec(): SmsCodec? = SmsCodec.parseKey(saved.keyHex)?.let(::SmsCodec)
@@ -91,7 +94,7 @@ class DeviceStore(private val context: Context) {
     }
     private val availableReplay: ReplayFile?
         get() = saved.importedReplay?.takeIf { it.scenarioId == saved.scenarioId }
-            ?: demoReplay?.takeIf { saved.scenarioId == "demo" }
+            ?: builtInReplays.firstOrNull { saved.scenarioId != null && it.scenarioId == saved.scenarioId }
     val replayLabel: String?
         get() = availableReplay?.modelId
     private fun client(codec: SmsCodec) = Client(saved.device, saved.inbox, codec, segmenter)

@@ -133,8 +133,10 @@ class MainActivity : ComponentActivity() {
                         Button(onClick = store::hello) { Text("恢復連線") }
                         SectionTitle("收件匣")
                     }
-                    items(saved.inbox.asReversed().toList(), key = { "received:${it.id}" }) {
-                        InboxCard(it, store::reply)
+                    items(saved.inbox.asReversed().toList(), key = { "received:${it.id}" }) { frame ->
+                        val sent = saved.sends.lastOrNull { it.frame.type == FrameType.R && it.frame.ref == frame.id }
+                        // Pass plain values: PendingSms is mutated in place, so Compose would skip the card.
+                        InboxCard(frame, sent?.frame?.body, sent?.status, store::reply)
                     }
                 }
                 item { SectionTitle("SMS 提交紀錄") }
@@ -170,7 +172,7 @@ private fun Pairing(saved: SavedDevice, store: DeviceStore) {
 }
 
 @Composable
-private fun InboxCard(frame: Frame, reply: (String, String) -> Unit) {
+private fun InboxCard(frame: Frame, replyBody: String?, replyStatus: SendStatus?, reply: (String, String) -> Unit) {
     var draft by remember { mutableStateOf("") }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -180,7 +182,21 @@ private fun InboxCard(frame: Frame, reply: (String, String) -> Unit) {
                 else -> "逐筆訊息"
             }, style = MaterialTheme.typography.titleMedium)
             Text(frame.body)
-            if (frame.ref == "+") {
+            if (frame.ref == "+" && replyBody != null) {
+                // R body: A = 收到, C x = 收到並補充, T x = 只傳短句 (SPEC §4)
+                val text = when {
+                    replyBody == "A" -> "收到"
+                    replyBody.startsWith("C ") -> "收到，" + replyBody.removePrefix("C ")
+                    else -> replyBody.removePrefix("T ")
+                }
+                val state = when (replyStatus) {
+                    SendStatus.SUBMITTED -> "已送出"
+                    SendStatus.FAILED -> "送出失敗，可在下方以原 ID 重送"
+                    else -> "送出中"
+                }
+                Text("✓ 已回覆：$text（$state）", color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.titleSmall)
+            } else if (frame.ref == "+") {
                 OutlinedTextField(draft, { draft = it }, label = { Text("短回覆") }, singleLine = true)
                 TextButton(onClick = { reply(frame.id, "A") }) { Text("收到") }
                 if (draft.isNotBlank()) {
